@@ -1,0 +1,41 @@
+syntax = "proto3";
+package xw;
+
+import "xwtypes/model.proto";
+
+option go_package = "git.qqvu.org/xwallet/xwallet-sdk/go/xw";
+
+message GetDepositAddressRequest {
+  string uid = 1;
+}
+
+message GetDepositAddressRequestResponse {
+  string uid = 1;
+  string eth_address = 2;
+  string tron_address = 3;
+}
+
+message SubmitWithdrawRequest {
+  // 订单号
+  string merchant_order_no = 1;
+  // 区块链
+  xwtypes.Blockchain blockchain = 2;
+  // 提现地址
+  string to = 3;
+  // 提现金额，如 "1.5" 表示 1.5 USDT
+  string amount = 4;
+}
+
+message QueryWithdrawRequest {
+  // 订单号
+  string merchant_order_no = 1;
+}
+
+service Wallet {
+  // 获取一个充值地址
+  rpc GetDepositAddress(GetDepositAddressRequest) returns (GetDepositAddressRequestResponse);
+  // 提交提现
+  rpc SubmitWithdraw(SubmitWithdrawRequest) returns (xwtypes.WithdrawalModel);
+  // 查询提现
+  rpc QueryWithdraw(QueryWithdrawRequest) returns (xwtypes.WithdrawalModel);
+}

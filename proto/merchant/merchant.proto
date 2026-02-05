@@ -1,0 +1,71 @@
+syntax = "proto3";
+package merchant;
+
+import "google/protobuf/empty.proto";
+import "xwtypes/model.proto";
+
+option go_package = "git.qqvu.org/xwallet/xwallet-sdk/go/merchant";
+
+// 充值通知请求
+message NotifyRechargeRequest {
+  // 充值单号
+  uint64 recharge_no = 1;
+  // 商户用户ID
+  string m_uid = 2;
+  // 区块链类型
+  xwtypes.Blockchain blockchain = 3;
+  // 交易Hash
+  string tx = 4;
+  // 交易类型
+  xwtypes.CoinType type = 5;
+  // 转出地址
+  string from = 6;
+  // 转入地址（用户地址）
+  string to = 7;
+  // 合约地址
+  string contract_address = 8;
+  // 充值金额，如 "1.5" 表示 1.5 USDT
+  string amount = 9;
+  // 区块高度
+  uint64 block_height = 10;
+  // 区块时间
+  uint64 block_time = 11;
+  // 交易状态
+  xwtypes.TransactionStatus status = 12;
+}
+
+message NotifyWithdrawalRequest {
+  // 订单号
+  uint64 withdrawal_no = 1;
+  // 商户订单号
+  string merchant_order_no = 2;
+  // 区块链类型
+  xwtypes.Blockchain blockchain = 3;
+  // 成功的交易Hash
+  string tx = 4;
+  // 提现金额，如 "1.5" 表示 1.5 USDT
+  string amount = 5;
+  // 总区块链手续费
+  string fee = 6;
+  // 收款地址
+  string to = 7;
+  // 状态（Confirmed=成功, Failed=失败）
+  WithdrawalStatus status = 8;
+  // 确认时间（Unix时间戳）
+  int64 confirm_time = 9;
+}
+
+// 提现状态
+enum WithdrawalStatus {
+  WITHDRAWAL_STATUS_UNSPECIFIED = 0;
+  WITHDRAWAL_STATUS_CONFIRMED = 1;
+  WITHDRAWAL_STATUS_FAILED = 2;
+}
+
+// 商户
+service Merchant {
+  // 接收交易通知
+  rpc NotifyRecharge(NotifyRechargeRequest) returns (google.protobuf.Empty);
+  // 提现通知
+  rpc NotifyWithdrawal(NotifyWithdrawalRequest) returns (google.protobuf.Empty);
+}

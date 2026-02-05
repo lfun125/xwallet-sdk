@@ -1,0 +1,112 @@
+syntax = "proto3";
+package xwtypes;
+
+option go_package = "git.qqvu.org/xwallet/xwallet-sdk/go/xwtypes";
+
+// 区块链类型
+enum Blockchain {
+  // 无
+  BLOCKCHAIN_NIL = 0;
+  // trx
+  BLOCKCHAIN_TRON = 1;
+  // ethereum
+  BLOCKCHAIN_ETHEREUM = 2;
+  // bnb
+  BLOCKCHAIN_BSC = 3;
+}
+
+// 币种类型
+enum CoinType {
+  // 无
+  COIN_TYPE_NIL = 0;
+  // 原生币交易
+  COIN_TYPE_NATIVE = 1;
+  // 代币交易
+  COIN_TYPE_TOKEN = 2;
+  // 能量（TRON DelegateResource）
+  COIN_TYPE_ENERGY = 3;
+}
+
+// 交易状态
+enum TransactionStatus {
+  // 无
+  TRANSACTION_STATUS_NIL = 0;
+  // 新增
+  TRANSACTION_STATUS_NEW = 1;
+  // 等待验证（已经加入验证队列）
+  TRANSACTION_STATUS_WAIT_VERIFY = 2;
+  // 交易成功
+  TRANSACTION_STATUS_SUCCESS = 3;
+  // 交易失败
+  TRANSACTION_STATUS_FAIL = 4;
+}
+
+// 提现状态
+enum WithdrawalStatus {
+  // 无
+  WITHDRAWAL_STATUS_NIL = 0;
+  // 待打款
+  WITHDRAWAL_STATUS_WAIT_PAYMENT = 1;
+  // 处理中（已发起转账）
+  WITHDRAWAL_STATUS_PROCESSING = 2;
+  // 已确认
+  WITHDRAWAL_STATUS_CONFIRMED = 3;
+  // 失败
+  WITHDRAWAL_STATUS_FAILED = 4;
+  // 已中止（系统处理失败，可重新处理）
+  WITHDRAWAL_STATUS_ABORTED = 5;
+  // 等待能量到账
+  WITHDRAWAL_STATUS_WAITING_ENERGY = 6;
+}
+
+// 回调状态
+enum NotifyStatus {
+  // 无
+  NOTIFY_STATUS_NIL = 0;
+  // 未回调
+  NOTIFY_STATUS_PENDING = 1;
+  // 回调中
+  NOTIFY_STATUS_PROCESSING = 2;
+  // 回调成功
+  NOTIFY_STATUS_SUCCESS = 3;
+  // 回调失败
+  NOTIFY_STATUS_FAILED = 4;
+}
+
+// 提现记录
+message WithdrawalModel {
+  // 提现单号（Sonyflake生成）
+  uint64 withdrawal_no = 1;
+  // 商户ID
+  uint64 mid = 2;
+  // 商户订单号
+  string merchant_order_no = 3;
+  // 区块链
+  Blockchain blockchain = 4;
+  // 提现金额，如 "1.5" 表示 1.5 USDT
+  string amount = 5;
+  // 商户手续费
+  string merchant_fee = 6;
+  // 收款地址
+  string to = 7;
+  // 总区块链手续费（所有尝试的累计）
+  string total_fee = 8;
+  // 尝试次数
+  int32 attempt_count = 9;
+  // 成功的交易Hash
+  string success_tx = 10;
+  // 状态
+  WithdrawalStatus status = 11;
+  // 回调次数
+  uint64 notify_number = 12;
+  // 回调状态
+  NotifyStatus notify_status = 13;
+  // 首次发起转账时间
+  int64 transfer_time = 14;
+  // 确认成功时间
+  int64 confirm_time = 15;
+  // 创建时间
+  int64 create_time = 16;
+  // 更新时间
+  int64 update_time = 17;
+}

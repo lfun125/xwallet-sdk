@@ -7,7 +7,7 @@
 package xw
 
 import (
-	xwtypes "git.qqvu.org/xwallet/xwallet-sdk/go/xwtypes"
+	xwtypes "github.com/lfun125/xwallet-sdk/go/xwtypes"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -267,7 +267,7 @@ const file_xw_wallet_proto_rawDesc = "" +
 	"\x06Wallet\x12W\n" +
 	"\x11GetDepositAddress\x12\x1c.xw.GetDepositAddressRequest\x1a$.xw.GetDepositAddressRequestResponse\x12E\n" +
 	"\x0eSubmitWithdraw\x12\x19.xw.SubmitWithdrawRequest\x1a\x18.xwtypes.WithdrawalModel\x12C\n" +
-	"\rQueryWithdraw\x12\x18.xw.QueryWithdrawRequest\x1a\x18.xwtypes.WithdrawalModelB(Z&git.qqvu.org/xwallet/xwallet-sdk/go/xwb\x06proto3"
+	"\rQueryWithdraw\x12\x18.xw.QueryWithdrawRequest\x1a\x18.xwtypes.WithdrawalModelB&Z$github.com/lfun125/xwallet-sdk/go/xwb\x06proto3"
 
 var (
 	file_xw_wallet_proto_rawDescOnce sync.Once

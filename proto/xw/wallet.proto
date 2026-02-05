@@ -3,7 +3,7 @@ package xw;
 
 import "xwtypes/model.proto";
 
-option go_package = "git.qqvu.org/xwallet/xwallet-sdk/go/xw";
+option go_package = "github.com/lfun125/xwallet-sdk/go/xw";
 
 message GetDepositAddressRequest {
   string uid = 1;

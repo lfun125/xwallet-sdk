@@ -1,4 +1,4 @@
-module git.qqvu.org/xwallet/xwallet-sdk
+module github.com/lfun125/xwallet-sdk
 
 go 1.23
 

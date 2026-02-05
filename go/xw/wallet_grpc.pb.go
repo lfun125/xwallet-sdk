@@ -8,7 +8,7 @@ package xw
 
 import (
 	context "context"
-	xwtypes "git.qqvu.org/xwallet/xwallet-sdk/go/xwtypes"
+	xwtypes "github.com/lfun125/xwallet-sdk/go/xwtypes"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"

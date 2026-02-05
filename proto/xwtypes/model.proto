@@ -1,7 +1,7 @@
 syntax = "proto3";
 package xwtypes;
 
-option go_package = "git.qqvu.org/xwallet/xwallet-sdk/go/xwtypes";
+option go_package = "github.com/lfun125/xwallet-sdk/go/xwtypes";
 
 // 区块链类型
 enum Blockchain {

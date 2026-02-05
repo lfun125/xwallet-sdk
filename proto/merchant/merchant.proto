@@ -4,7 +4,7 @@ package merchant;
 import "google/protobuf/empty.proto";
 import "xwtypes/model.proto";
 
-option go_package = "git.qqvu.org/xwallet/xwallet-sdk/go/merchant";
+option go_package = "github.com/lfun125/xwallet-sdk/go/merchant";
 
 // 充值通知请求
 message NotifyRechargeRequest {

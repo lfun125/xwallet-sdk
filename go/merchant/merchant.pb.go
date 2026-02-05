@@ -7,7 +7,7 @@
 package merchant
 
 import (
-	xwtypes "git.qqvu.org/xwallet/xwallet-sdk/go/xwtypes"
+	xwtypes "github.com/lfun125/xwallet-sdk/go/xwtypes"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
@@ -376,7 +376,7 @@ const file_merchant_merchant_proto_rawDesc = "" +
 	"\x18WITHDRAWAL_STATUS_FAILED\x10\x022\xa4\x01\n" +
 	"\bMerchant\x12I\n" +
 	"\x0eNotifyRecharge\x12\x1f.merchant.NotifyRechargeRequest\x1a\x16.google.protobuf.Empty\x12M\n" +
-	"\x10NotifyWithdrawal\x12!.merchant.NotifyWithdrawalRequest\x1a\x16.google.protobuf.EmptyB.Z,git.qqvu.org/xwallet/xwallet-sdk/go/merchantb\x06proto3"
+	"\x10NotifyWithdrawal\x12!.merchant.NotifyWithdrawalRequest\x1a\x16.google.protobuf.EmptyB,Z*github.com/lfun125/xwallet-sdk/go/merchantb\x06proto3"
 
 var (
 	file_merchant_merchant_proto_rawDescOnce sync.Once

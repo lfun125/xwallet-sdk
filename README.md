@@ -5,7 +5,7 @@ XWallet 商户端 SDK，用于与 XWallet 平台进行 gRPC 通信。
 ## 安装
 
 ```bash
-go get git.qqvu.org/xwallet/xwallet-sdk
+go get github.com/lfun125/xwallet-sdk
 ```
 
 ## 使用
@@ -14,8 +14,8 @@ go get git.qqvu.org/xwallet/xwallet-sdk
 
 ```go
 import (
-    "git.qqvu.org/xwallet/xwallet-sdk/go/xw"
-    "git.qqvu.org/xwallet/xwallet-sdk/go/xwtypes"
+    "github.com/lfun125/xwallet-sdk/go/xw"
+    "github.com/lfun125/xwallet-sdk/go/xwtypes"
 )
 
 // 创建客户端
@@ -46,7 +46,7 @@ withdrawal, _ := client.QueryWithdraw(ctx, &xw.QueryWithdrawRequest{
 
 ```go
 import (
-    "git.qqvu.org/xwallet/xwallet-sdk/go/merchant"
+    "github.com/lfun125/xwallet-sdk/go/merchant"
 )
 
 type MerchantServer struct {

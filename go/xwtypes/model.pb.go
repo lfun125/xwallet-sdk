@@ -575,7 +575,7 @@ const file_xwtypes_model_proto_rawDesc = "" +
 	"\x15NOTIFY_STATUS_PENDING\x10\x01\x12\x1c\n" +
 	"\x18NOTIFY_STATUS_PROCESSING\x10\x02\x12\x19\n" +
 	"\x15NOTIFY_STATUS_SUCCESS\x10\x03\x12\x18\n" +
-	"\x14NOTIFY_STATUS_FAILED\x10\x04B-Z+git.qqvu.org/xwallet/xwallet-sdk/go/xwtypesb\x06proto3"
+	"\x14NOTIFY_STATUS_FAILED\x10\x04B+Z)github.com/lfun125/xwallet-sdk/go/xwtypesb\x06proto3"
 
 var (
 	file_xwtypes_model_proto_rawDescOnce sync.Once

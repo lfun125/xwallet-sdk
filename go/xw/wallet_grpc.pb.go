@@ -23,6 +23,7 @@ const (
 	Wallet_GetDepositAddress_FullMethodName = "/xw.Wallet/GetDepositAddress"
 	Wallet_SubmitWithdraw_FullMethodName    = "/xw.Wallet/SubmitWithdraw"
 	Wallet_QueryWithdraw_FullMethodName     = "/xw.Wallet/QueryWithdraw"
+	Wallet_CancelWithdraw_FullMethodName    = "/xw.Wallet/CancelWithdraw"
 )
 
 // WalletClient is the client API for Wallet service.
@@ -35,6 +36,8 @@ type WalletClient interface {
 	SubmitWithdraw(ctx context.Context, in *SubmitWithdrawRequest, opts ...grpc.CallOption) (*xwtypes.WithdrawalModel, error)
 	// 查询提现
 	QueryWithdraw(ctx context.Context, in *QueryWithdrawRequest, opts ...grpc.CallOption) (*xwtypes.WithdrawalModel, error)
+	// 取消提现（仅在转账广播前可取消）
+	CancelWithdraw(ctx context.Context, in *CancelWithdrawRequest, opts ...grpc.CallOption) (*xwtypes.WithdrawalModel, error)
 }
 
 type walletClient struct {
@@ -75,6 +78,16 @@ func (c *walletClient) QueryWithdraw(ctx context.Context, in *QueryWithdrawReque
 	return out, nil
 }
 
+func (c *walletClient) CancelWithdraw(ctx context.Context, in *CancelWithdrawRequest, opts ...grpc.CallOption) (*xwtypes.WithdrawalModel, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(xwtypes.WithdrawalModel)
+	err := c.cc.Invoke(ctx, Wallet_CancelWithdraw_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // WalletServer is the server API for Wallet service.
 // All implementations must embed UnimplementedWalletServer
 // for forward compatibility.
@@ -85,6 +98,8 @@ type WalletServer interface {
 	SubmitWithdraw(context.Context, *SubmitWithdrawRequest) (*xwtypes.WithdrawalModel, error)
 	// 查询提现
 	QueryWithdraw(context.Context, *QueryWithdrawRequest) (*xwtypes.WithdrawalModel, error)
+	// 取消提现（仅在转账广播前可取消）
+	CancelWithdraw(context.Context, *CancelWithdrawRequest) (*xwtypes.WithdrawalModel, error)
 	mustEmbedUnimplementedWalletServer()
 }
 
@@ -103,6 +118,9 @@ func (UnimplementedWalletServer) SubmitWithdraw(context.Context, *SubmitWithdraw
 }
 func (UnimplementedWalletServer) QueryWithdraw(context.Context, *QueryWithdrawRequest) (*xwtypes.WithdrawalModel, error) {
 	return nil, status.Error(codes.Unimplemented, "method QueryWithdraw not implemented")
+}
+func (UnimplementedWalletServer) CancelWithdraw(context.Context, *CancelWithdrawRequest) (*xwtypes.WithdrawalModel, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelWithdraw not implemented")
 }
 func (UnimplementedWalletServer) mustEmbedUnimplementedWalletServer() {}
 func (UnimplementedWalletServer) testEmbeddedByValue()                {}
@@ -179,6 +197,24 @@ func _Wallet_QueryWithdraw_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Wallet_CancelWithdraw_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(CancelWithdrawRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(WalletServer).CancelWithdraw(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Wallet_CancelWithdraw_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(WalletServer).CancelWithdraw(ctx, req.(*CancelWithdrawRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Wallet_ServiceDesc is the grpc.ServiceDesc for Wallet service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -197,6 +233,10 @@ var Wallet_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "QueryWithdraw",
 			Handler:    _Wallet_QueryWithdraw_Handler,
+		},
+		{
+			MethodName: "CancelWithdraw",
+			Handler:    _Wallet_CancelWithdraw_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

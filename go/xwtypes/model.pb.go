@@ -214,6 +214,8 @@ const (
 	WithdrawalStatus_WITHDRAWAL_STATUS_ABORTED WithdrawalStatus = 5
 	// 等待能量到账
 	WithdrawalStatus_WITHDRAWAL_STATUS_WAITING_ENERGY WithdrawalStatus = 6
+	// 已取消（商户主动取消，转账未广播）
+	WithdrawalStatus_WITHDRAWAL_STATUS_CANCELED WithdrawalStatus = 7
 )
 
 // Enum value maps for WithdrawalStatus.
@@ -226,6 +228,7 @@ var (
 		4: "WITHDRAWAL_STATUS_FAILED",
 		5: "WITHDRAWAL_STATUS_ABORTED",
 		6: "WITHDRAWAL_STATUS_WAITING_ENERGY",
+		7: "WITHDRAWAL_STATUS_CANCELED",
 	}
 	WithdrawalStatus_value = map[string]int32{
 		"WITHDRAWAL_STATUS_NIL":            0,
@@ -235,6 +238,7 @@ var (
 		"WITHDRAWAL_STATUS_FAILED":         4,
 		"WITHDRAWAL_STATUS_ABORTED":        5,
 		"WITHDRAWAL_STATUS_WAITING_ENERGY": 6,
+		"WITHDRAWAL_STATUS_CANCELED":       7,
 	}
 )
 
@@ -561,7 +565,7 @@ const file_xwtypes_model_proto_rawDesc = "" +
 	"\x16TRANSACTION_STATUS_NEW\x10\x01\x12\"\n" +
 	"\x1eTRANSACTION_STATUS_WAIT_VERIFY\x10\x02\x12\x1e\n" +
 	"\x1aTRANSACTION_STATUS_SUCCESS\x10\x03\x12\x1b\n" +
-	"\x17TRANSACTION_STATUS_FAIL\x10\x04*\xf7\x01\n" +
+	"\x17TRANSACTION_STATUS_FAIL\x10\x04*\x97\x02\n" +
 	"\x10WithdrawalStatus\x12\x19\n" +
 	"\x15WITHDRAWAL_STATUS_NIL\x10\x00\x12\"\n" +
 	"\x1eWITHDRAWAL_STATUS_WAIT_PAYMENT\x10\x01\x12 \n" +
@@ -569,7 +573,8 @@ const file_xwtypes_model_proto_rawDesc = "" +
 	"\x1bWITHDRAWAL_STATUS_CONFIRMED\x10\x03\x12\x1c\n" +
 	"\x18WITHDRAWAL_STATUS_FAILED\x10\x04\x12\x1d\n" +
 	"\x19WITHDRAWAL_STATUS_ABORTED\x10\x05\x12$\n" +
-	" WITHDRAWAL_STATUS_WAITING_ENERGY\x10\x06*\x93\x01\n" +
+	" WITHDRAWAL_STATUS_WAITING_ENERGY\x10\x06\x12\x1e\n" +
+	"\x1aWITHDRAWAL_STATUS_CANCELED\x10\a*\x93\x01\n" +
 	"\fNotifyStatus\x12\x15\n" +
 	"\x11NOTIFY_STATUS_NIL\x10\x00\x12\x19\n" +
 	"\x15NOTIFY_STATUS_PENDING\x10\x01\x12\x1c\n" +

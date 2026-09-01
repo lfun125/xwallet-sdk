@@ -243,6 +243,51 @@ func (x *QueryWithdrawRequest) GetMerchantOrderNo() string {
 	return ""
 }
 
+type CancelWithdrawRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 订单号
+	MerchantOrderNo string `protobuf:"bytes,1,opt,name=merchant_order_no,json=merchantOrderNo,proto3" json:"merchant_order_no,omitempty"`
+	unknownFields   protoimpl.UnknownFields
+	sizeCache       protoimpl.SizeCache
+}
+
+func (x *CancelWithdrawRequest) Reset() {
+	*x = CancelWithdrawRequest{}
+	mi := &file_xw_wallet_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CancelWithdrawRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CancelWithdrawRequest) ProtoMessage() {}
+
+func (x *CancelWithdrawRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_xw_wallet_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CancelWithdrawRequest.ProtoReflect.Descriptor instead.
+func (*CancelWithdrawRequest) Descriptor() ([]byte, []int) {
+	return file_xw_wallet_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *CancelWithdrawRequest) GetMerchantOrderNo() string {
+	if x != nil {
+		return x.MerchantOrderNo
+	}
+	return ""
+}
+
 var File_xw_wallet_proto protoreflect.FileDescriptor
 
 const file_xw_wallet_proto_rawDesc = "" +
@@ -263,11 +308,14 @@ const file_xw_wallet_proto_rawDesc = "" +
 	"\x02to\x18\x03 \x01(\tR\x02to\x12\x16\n" +
 	"\x06amount\x18\x04 \x01(\tR\x06amount\"B\n" +
 	"\x14QueryWithdrawRequest\x12*\n" +
-	"\x11merchant_order_no\x18\x01 \x01(\tR\x0fmerchantOrderNo2\xed\x01\n" +
+	"\x11merchant_order_no\x18\x01 \x01(\tR\x0fmerchantOrderNo\"C\n" +
+	"\x15CancelWithdrawRequest\x12*\n" +
+	"\x11merchant_order_no\x18\x01 \x01(\tR\x0fmerchantOrderNo2\xb4\x02\n" +
 	"\x06Wallet\x12W\n" +
 	"\x11GetDepositAddress\x12\x1c.xw.GetDepositAddressRequest\x1a$.xw.GetDepositAddressRequestResponse\x12E\n" +
 	"\x0eSubmitWithdraw\x12\x19.xw.SubmitWithdrawRequest\x1a\x18.xwtypes.WithdrawalModel\x12C\n" +
-	"\rQueryWithdraw\x12\x18.xw.QueryWithdrawRequest\x1a\x18.xwtypes.WithdrawalModelB&Z$github.com/lfun125/xwallet-sdk/go/xwb\x06proto3"
+	"\rQueryWithdraw\x12\x18.xw.QueryWithdrawRequest\x1a\x18.xwtypes.WithdrawalModel\x12E\n" +
+	"\x0eCancelWithdraw\x12\x19.xw.CancelWithdrawRequest\x1a\x18.xwtypes.WithdrawalModelB&Z$github.com/lfun125/xwallet-sdk/go/xwb\x06proto3"
 
 var (
 	file_xw_wallet_proto_rawDescOnce sync.Once
@@ -281,25 +329,28 @@ func file_xw_wallet_proto_rawDescGZIP() []byte {
 	return file_xw_wallet_proto_rawDescData
 }
 
-var file_xw_wallet_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_xw_wallet_proto_msgTypes = make([]protoimpl.MessageInfo, 5)
 var file_xw_wallet_proto_goTypes = []any{
 	(*GetDepositAddressRequest)(nil),         // 0: xw.GetDepositAddressRequest
 	(*GetDepositAddressRequestResponse)(nil), // 1: xw.GetDepositAddressRequestResponse
 	(*SubmitWithdrawRequest)(nil),            // 2: xw.SubmitWithdrawRequest
 	(*QueryWithdrawRequest)(nil),             // 3: xw.QueryWithdrawRequest
-	(xwtypes.Blockchain)(0),                  // 4: xwtypes.Blockchain
-	(*xwtypes.WithdrawalModel)(nil),          // 5: xwtypes.WithdrawalModel
+	(*CancelWithdrawRequest)(nil),            // 4: xw.CancelWithdrawRequest
+	(xwtypes.Blockchain)(0),                  // 5: xwtypes.Blockchain
+	(*xwtypes.WithdrawalModel)(nil),          // 6: xwtypes.WithdrawalModel
 }
 var file_xw_wallet_proto_depIdxs = []int32{
-	4, // 0: xw.SubmitWithdrawRequest.blockchain:type_name -> xwtypes.Blockchain
+	5, // 0: xw.SubmitWithdrawRequest.blockchain:type_name -> xwtypes.Blockchain
 	0, // 1: xw.Wallet.GetDepositAddress:input_type -> xw.GetDepositAddressRequest
 	2, // 2: xw.Wallet.SubmitWithdraw:input_type -> xw.SubmitWithdrawRequest
 	3, // 3: xw.Wallet.QueryWithdraw:input_type -> xw.QueryWithdrawRequest
-	1, // 4: xw.Wallet.GetDepositAddress:output_type -> xw.GetDepositAddressRequestResponse
-	5, // 5: xw.Wallet.SubmitWithdraw:output_type -> xwtypes.WithdrawalModel
-	5, // 6: xw.Wallet.QueryWithdraw:output_type -> xwtypes.WithdrawalModel
-	4, // [4:7] is the sub-list for method output_type
-	1, // [1:4] is the sub-list for method input_type
+	4, // 4: xw.Wallet.CancelWithdraw:input_type -> xw.CancelWithdrawRequest
+	1, // 5: xw.Wallet.GetDepositAddress:output_type -> xw.GetDepositAddressRequestResponse
+	6, // 6: xw.Wallet.SubmitWithdraw:output_type -> xwtypes.WithdrawalModel
+	6, // 7: xw.Wallet.QueryWithdraw:output_type -> xwtypes.WithdrawalModel
+	6, // 8: xw.Wallet.CancelWithdraw:output_type -> xwtypes.WithdrawalModel
+	5, // [5:9] is the sub-list for method output_type
+	1, // [1:5] is the sub-list for method input_type
 	1, // [1:1] is the sub-list for extension type_name
 	1, // [1:1] is the sub-list for extension extendee
 	0, // [0:1] is the sub-list for field type_name
@@ -316,7 +367,7 @@ func file_xw_wallet_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_xw_wallet_proto_rawDesc), len(file_xw_wallet_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   4,
+			NumMessages:   5,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

@@ -31,6 +31,11 @@ message QueryWithdrawRequest {
   string merchant_order_no = 1;
 }
 
+message CancelWithdrawRequest {
+  // 订单号
+  string merchant_order_no = 1;
+}
+
 service Wallet {
   // 获取一个充值地址
   rpc GetDepositAddress(GetDepositAddressRequest) returns (GetDepositAddressRequestResponse);
@@ -38,4 +43,6 @@ service Wallet {
   rpc SubmitWithdraw(SubmitWithdrawRequest) returns (xwtypes.WithdrawalModel);
   // 查询提现
   rpc QueryWithdraw(QueryWithdrawRequest) returns (xwtypes.WithdrawalModel);
+  // 取消提现（仅在转账广播前可取消）
+  rpc CancelWithdraw(CancelWithdrawRequest) returns (xwtypes.WithdrawalModel);
 }

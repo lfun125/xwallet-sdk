@@ -57,6 +57,8 @@ enum WithdrawalStatus {
   WITHDRAWAL_STATUS_ABORTED = 5;
   // 等待能量到账
   WITHDRAWAL_STATUS_WAITING_ENERGY = 6;
+  // 已取消（商户主动取消，转账未广播）
+  WITHDRAWAL_STATUS_CANCELED = 7;
 }
 
 // 回调状态

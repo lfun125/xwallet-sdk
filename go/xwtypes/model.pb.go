@@ -366,7 +366,9 @@ type WithdrawalModel struct {
 	// 创建时间
 	CreateTime int64 `protobuf:"varint,16,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
 	// 更新时间
-	UpdateTime    int64 `protobuf:"varint,17,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	UpdateTime int64 `protobuf:"varint,17,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// 商户用户ID
+	MUid          string `protobuf:"bytes,18,opt,name=m_uid,json=mUid,proto3" json:"m_uid,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -520,11 +522,18 @@ func (x *WithdrawalModel) GetUpdateTime() int64 {
 	return 0
 }
 
+func (x *WithdrawalModel) GetMUid() string {
+	if x != nil {
+		return x.MUid
+	}
+	return ""
+}
+
 var File_xwtypes_model_proto protoreflect.FileDescriptor
 
 const file_xwtypes_model_proto_rawDesc = "" +
 	"\n" +
-	"\x13xwtypes/model.proto\x12\axwtypes\"\xf3\x04\n" +
+	"\x13xwtypes/model.proto\x12\axwtypes\"\x88\x05\n" +
 	"\x0fWithdrawalModel\x12#\n" +
 	"\rwithdrawal_no\x18\x01 \x01(\x04R\fwithdrawalNo\x12\x10\n" +
 	"\x03mid\x18\x02 \x01(\x04R\x03mid\x12*\n" +
@@ -548,7 +557,8 @@ const file_xwtypes_model_proto_rawDesc = "" +
 	"\vcreate_time\x18\x10 \x01(\x03R\n" +
 	"createTime\x12\x1f\n" +
 	"\vupdate_time\x18\x11 \x01(\x03R\n" +
-	"updateTime*b\n" +
+	"updateTime\x12\x13\n" +
+	"\x05m_uid\x18\x12 \x01(\tR\x04mUid*b\n" +
 	"\n" +
 	"Blockchain\x12\x12\n" +
 	"\x0eBLOCKCHAIN_NIL\x10\x00\x12\x13\n" +

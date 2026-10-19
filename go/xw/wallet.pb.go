@@ -135,7 +135,9 @@ type SubmitWithdrawRequest struct {
 	// 提现地址
 	To string `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
 	// 提现金额，如 "1.5" 表示 1.5 USDT
-	Amount        string `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
+	Amount string `protobuf:"bytes,4,opt,name=amount,proto3" json:"amount,omitempty"`
+	// 商户用户ID（选填，用于告警展示与对账）
+	Uid           string `protobuf:"bytes,5,opt,name=uid,proto3" json:"uid,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -194,6 +196,13 @@ func (x *SubmitWithdrawRequest) GetTo() string {
 func (x *SubmitWithdrawRequest) GetAmount() string {
 	if x != nil {
 		return x.Amount
+	}
+	return ""
+}
+
+func (x *SubmitWithdrawRequest) GetUid() string {
+	if x != nil {
+		return x.Uid
 	}
 	return ""
 }
@@ -299,14 +308,15 @@ const file_xw_wallet_proto_rawDesc = "" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x1f\n" +
 	"\veth_address\x18\x02 \x01(\tR\n" +
 	"ethAddress\x12!\n" +
-	"\ftron_address\x18\x03 \x01(\tR\vtronAddress\"\xa0\x01\n" +
+	"\ftron_address\x18\x03 \x01(\tR\vtronAddress\"\xb2\x01\n" +
 	"\x15SubmitWithdrawRequest\x12*\n" +
 	"\x11merchant_order_no\x18\x01 \x01(\tR\x0fmerchantOrderNo\x123\n" +
 	"\n" +
 	"blockchain\x18\x02 \x01(\x0e2\x13.xwtypes.BlockchainR\n" +
 	"blockchain\x12\x0e\n" +
 	"\x02to\x18\x03 \x01(\tR\x02to\x12\x16\n" +
-	"\x06amount\x18\x04 \x01(\tR\x06amount\"B\n" +
+	"\x06amount\x18\x04 \x01(\tR\x06amount\x12\x10\n" +
+	"\x03uid\x18\x05 \x01(\tR\x03uid\"B\n" +
 	"\x14QueryWithdrawRequest\x12*\n" +
 	"\x11merchant_order_no\x18\x01 \x01(\tR\x0fmerchantOrderNo\"C\n" +
 	"\x15CancelWithdrawRequest\x12*\n" +

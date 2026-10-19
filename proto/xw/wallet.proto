@@ -24,6 +24,8 @@ message SubmitWithdrawRequest {
   string to = 3;
   // 提现金额，如 "1.5" 表示 1.5 USDT
   string amount = 4;
+  // 商户用户ID（选填，用于告警展示与对账）
+  string uid = 5;
 }
 
 message QueryWithdrawRequest {

@@ -111,4 +111,6 @@ message WithdrawalModel {
   int64 create_time = 16;
   // 更新时间
   int64 update_time = 17;
+  // 商户用户ID
+  string m_uid = 18;
 }

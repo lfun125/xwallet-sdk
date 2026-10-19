@@ -32,6 +32,8 @@ message NotifyRechargeRequest {
   uint64 block_time = 11;
   // 交易状态
   xwtypes.TransactionStatus status = 12;
+  // 收款地址（to）对应的充值地址版本
+  int64 address_version = 13;
 }
 
 message NotifyWithdrawalRequest {

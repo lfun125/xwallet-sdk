@@ -6,13 +6,20 @@ import "xwtypes/model.proto";
 option go_package = "github.com/lfun125/xwallet-sdk/go/xw";
 
 message GetDepositAddressRequest {
+  // 商户用户ID
   string uid = 1;
+  // 充值地址版本，不传或传 0 按 1 处理；同一 uid 每个版本对应一个固定地址，
+  // 商户调大版本即可为用户换发新地址，旧版本地址仍继续监听入账
+  int64 address_version = 2;
 }
 
 message GetDepositAddressRequestResponse {
+  // 商户用户ID
   string uid = 1;
   string eth_address = 2;
   string tron_address = 3;
+  // 该地址对应的版本
+  int64 address_version = 4;
 }
 
 message SubmitWithdrawRequest {

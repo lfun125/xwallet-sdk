@@ -99,9 +99,11 @@ type NotifyRechargeRequest struct {
 	// 区块时间
 	BlockTime uint64 `protobuf:"varint,11,opt,name=block_time,json=blockTime,proto3" json:"block_time,omitempty"`
 	// 交易状态
-	Status        xwtypes.TransactionStatus `protobuf:"varint,12,opt,name=status,proto3,enum=xwtypes.TransactionStatus" json:"status,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	Status xwtypes.TransactionStatus `protobuf:"varint,12,opt,name=status,proto3,enum=xwtypes.TransactionStatus" json:"status,omitempty"`
+	// 收款地址（to）对应的充值地址版本
+	AddressVersion int64 `protobuf:"varint,13,opt,name=address_version,json=addressVersion,proto3" json:"address_version,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *NotifyRechargeRequest) Reset() {
@@ -216,6 +218,13 @@ func (x *NotifyRechargeRequest) GetStatus() xwtypes.TransactionStatus {
 		return x.Status
 	}
 	return xwtypes.TransactionStatus(0)
+}
+
+func (x *NotifyRechargeRequest) GetAddressVersion() int64 {
+	if x != nil {
+		return x.AddressVersion
+	}
+	return 0
 }
 
 type NotifyWithdrawalRequest struct {
@@ -339,7 +348,7 @@ var File_merchant_merchant_proto protoreflect.FileDescriptor
 
 const file_merchant_merchant_proto_rawDesc = "" +
 	"\n" +
-	"\x17merchant/merchant.proto\x12\bmerchant\x1a\x1bgoogle/protobuf/empty.proto\x1a\x13xwtypes/model.proto\"\x96\x03\n" +
+	"\x17merchant/merchant.proto\x12\bmerchant\x1a\x1bgoogle/protobuf/empty.proto\x1a\x13xwtypes/model.proto\"\xbf\x03\n" +
 	"\x15NotifyRechargeRequest\x12\x1f\n" +
 	"\vrecharge_no\x18\x01 \x01(\x04R\n" +
 	"rechargeNo\x12\x13\n" +
@@ -357,7 +366,8 @@ const file_merchant_merchant_proto_rawDesc = "" +
 	" \x01(\x04R\vblockHeight\x12\x1d\n" +
 	"\n" +
 	"block_time\x18\v \x01(\x04R\tblockTime\x122\n" +
-	"\x06status\x18\f \x01(\x0e2\x1a.xwtypes.TransactionStatusR\x06status\"\xc0\x02\n" +
+	"\x06status\x18\f \x01(\x0e2\x1a.xwtypes.TransactionStatusR\x06status\x12'\n" +
+	"\x0faddress_version\x18\r \x01(\x03R\x0eaddressVersion\"\xc0\x02\n" +
 	"\x17NotifyWithdrawalRequest\x12#\n" +
 	"\rwithdrawal_no\x18\x01 \x01(\x04R\fwithdrawalNo\x12*\n" +
 	"\x11merchant_order_no\x18\x02 \x01(\tR\x0fmerchantOrderNo\x123\n" +

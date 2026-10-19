@@ -23,10 +23,14 @@ const (
 )
 
 type GetDepositAddressRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 商户用户ID
+	Uid string `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	// 充值地址版本，不传或传 0 按 1 处理；同一 uid 每个版本对应一个固定地址，
+	// 商户调大版本即可为用户换发新地址，旧版本地址仍继续监听入账
+	AddressVersion int64 `protobuf:"varint,2,opt,name=address_version,json=addressVersion,proto3" json:"address_version,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetDepositAddressRequest) Reset() {
@@ -66,13 +70,23 @@ func (x *GetDepositAddressRequest) GetUid() string {
 	return ""
 }
 
+func (x *GetDepositAddressRequest) GetAddressVersion() int64 {
+	if x != nil {
+		return x.AddressVersion
+	}
+	return 0
+}
+
 type GetDepositAddressRequestResponse struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Uid           string                 `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
-	EthAddress    string                 `protobuf:"bytes,2,opt,name=eth_address,json=ethAddress,proto3" json:"eth_address,omitempty"`
-	TronAddress   string                 `protobuf:"bytes,3,opt,name=tron_address,json=tronAddress,proto3" json:"tron_address,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// 商户用户ID
+	Uid         string `protobuf:"bytes,1,opt,name=uid,proto3" json:"uid,omitempty"`
+	EthAddress  string `protobuf:"bytes,2,opt,name=eth_address,json=ethAddress,proto3" json:"eth_address,omitempty"`
+	TronAddress string `protobuf:"bytes,3,opt,name=tron_address,json=tronAddress,proto3" json:"tron_address,omitempty"`
+	// 该地址对应的版本
+	AddressVersion int64 `protobuf:"varint,4,opt,name=address_version,json=addressVersion,proto3" json:"address_version,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *GetDepositAddressRequestResponse) Reset() {
@@ -124,6 +138,13 @@ func (x *GetDepositAddressRequestResponse) GetTronAddress() string {
 		return x.TronAddress
 	}
 	return ""
+}
+
+func (x *GetDepositAddressRequestResponse) GetAddressVersion() int64 {
+	if x != nil {
+		return x.AddressVersion
+	}
+	return 0
 }
 
 type SubmitWithdrawRequest struct {
@@ -301,14 +322,16 @@ var File_xw_wallet_proto protoreflect.FileDescriptor
 
 const file_xw_wallet_proto_rawDesc = "" +
 	"\n" +
-	"\x0fxw/wallet.proto\x12\x02xw\x1a\x13xwtypes/model.proto\",\n" +
+	"\x0fxw/wallet.proto\x12\x02xw\x1a\x13xwtypes/model.proto\"U\n" +
 	"\x18GetDepositAddressRequest\x12\x10\n" +
-	"\x03uid\x18\x01 \x01(\tR\x03uid\"x\n" +
+	"\x03uid\x18\x01 \x01(\tR\x03uid\x12'\n" +
+	"\x0faddress_version\x18\x02 \x01(\x03R\x0eaddressVersion\"\xa1\x01\n" +
 	" GetDepositAddressRequestResponse\x12\x10\n" +
 	"\x03uid\x18\x01 \x01(\tR\x03uid\x12\x1f\n" +
 	"\veth_address\x18\x02 \x01(\tR\n" +
 	"ethAddress\x12!\n" +
-	"\ftron_address\x18\x03 \x01(\tR\vtronAddress\"\xb2\x01\n" +
+	"\ftron_address\x18\x03 \x01(\tR\vtronAddress\x12'\n" +
+	"\x0faddress_version\x18\x04 \x01(\x03R\x0eaddressVersion\"\xb2\x01\n" +
 	"\x15SubmitWithdrawRequest\x12*\n" +
 	"\x11merchant_order_no\x18\x01 \x01(\tR\x0fmerchantOrderNo\x123\n" +
 	"\n" +
